@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Her Special Day</title>
+<meta name="claude:search" content="Website kejutan ulang tahun interaktif bergaya romantis. Ada hitung mundur, kotak hadiah yang dibuka, surat ketikan, galeri foto polaroid, bagian video, ucapan, dan penutup. Tema ungu gelap dengan bintang dan kelopak jatuh. Mirip birthday surprise website atau digital love letter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{--bg1:#2a1635;--bg2:#0d0716;--tx:#f6e9ee;--mut:#c9a9bd;--ac:#f3b6cc;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.16);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,var(--bg1),var(--bg2) 70%);color:var(--tx);font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sc{position:absolute;inset:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s;z-index:1;overflow-y:auto}
+.sc.on{opacity:1;visibility:visible}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;text-shadow:0 0 24px rgba(243,182,204,.45)}
+h1{font-size:clamp(34px,8vw,58px)}h2{font-size:clamp(28px,6vw,42px);margin-bottom:18px}
+.tag{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.sub{color:var(--mut);margin:12px 0 26px;font-style:italic}
+.cd{display:flex;gap:10px;justify-content:center}
+.cd div{width:68px;padding:14px 0 8px;background:var(--card);border:1px solid var(--bd);border-radius:12px;font-family:'Playfair Display',serif;font-size:28px}
+.cd small{display:block;font:11px 'Cormorant Garamond',serif;letter-spacing:.2em;color:var(--mut);margin-top:4px;text-transform:uppercase}
+.btn{margin-top:28px;padding:12px 26px;border-radius:99px;border:1px solid var(--ac);background:rgba(243,182,204,.1);color:var(--tx);font:inherit;letter-spacing:.15em;text-transform:uppercase;font-size:13px;cursor:pointer}
+.btn:hover{background:rgba(243,182,204,.25)}
+.gift{font-size:92px;cursor:pointer;animation:fl 2.4s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(243,182,204,.5));user-select:none}
+.gift.open{animation:pop .8s forwards}
+@keyframes fl{50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pop{to{transform:scale(2.4);opacity:0}}
+.letter{max-width:560px;width:100%;padding:24px;background:var(--card);border:1px solid var(--bd);border-radius:14px;text-align:left;line-height:1.55;min-height:240px;white-space:pre-wrap;backdrop-filter:blur(6px)}
+.pol{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;max-width:640px;width:100%}
+.p{background:#fbf6f1;padding:8px 8px 26px;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.5);transform:rotate(var(--r));transition:transform .3s;cursor:pointer}
+.p:hover{transform:rotate(0) scale(1.07);z-index:3}
+.p div,.p img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:linear-gradient(135deg,#c78bb0,#6b3f8a);font-size:38px;line-height:1;display:flex;align-items:center;justify-content:center}
+.p span{display:block;color:#3b2a38;font-size:14px;margin-top:6px}
+.vid{max-width:480px;width:100%;border-radius:12px;border:1px solid var(--bd);background:#000;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:var(--mut);overflow:hidden}
+.vid video{width:100%;height:100%}
+.add{display:none}
+.add input{color:var(--mut);font:inherit;font-size:13px;max-width:100%}
+.big{font-family:'Playfair Display',serif;font-size:clamp(34px,9vw,60px);font-weight:600;text-shadow:0 0 30px rgba(243,182,204,.6);min-height:1.3em}
+.big::after{content:'|';animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hd{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:5;background:none;border:1px solid var(--bd);color:var(--mut);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<button class="hd" id="mute">♪ musik</button>
+
+<section class="sc on" id="s0">
+  <div class="tag">✦ menghitung hari ✦</div>
+  <h1 id="t0">Najwa's Special Day<br>is Coming</h1>
+  <p class="sub">Sesuatu yang indah sedang menunggu untukmu 💗</p>
+  <div class="cd"><div id="cd">00<small>Hari</small></div><div id="ch">00<small>Jam</small></div><div id="cm">00<small>Menit</small></div><div id="cs">00<small>Detik</small></div></div>
+  <button class="btn" id="b0">Buka kejutan</button>
+</section>
+
+<section class="sc" id="s1">
+  <div class="tag">✦ ada sesuatu untukmu ✦</div>
+  <div class="gift" id="gift">🎁</div>
+  <p class="sub">Ketuk hadiahnya</p>
+</section>
+
+<section class="sc" id="s2">
+  <h2>Happy Birthday</h2>
+  <div class="letter" id="letter"></div>
+  <button class="btn" id="b2" style="display:none">Lanjut</button>
+</section>
+
+<section class="sc" id="s3">
+  <h2>Our Memories</h2>
+  <div class="pol" id="pol"></div>
+  <div class="add">Foto kamu sendiri: <input type="file" id="fi" accept="image/*" multiple></div>
+  <button class="btn" id="b3">Lanjut</button>
+</section>
+
+<section class="sc" id="s4">
+  <h2>A Moment For You</h2>
+  <div class="vid" id="vid">🎬 Memuat video...</div>
+  <div class="add"><input type="file" id="fv" accept="video/*"></div>
+  <button class="btn" id="b4">Lanjut</button>
+</section>
+
+<section class="sc" id="s5">
+  <h2>Birthday Wishes</h2>
+  <div class="letter" id="wish" style="min-height:0"></div>
+  <button class="btn" id="b5">Lanjut</button>
+</section>
+
+<section class="sc" id="s6">
+  <div class="big" id="end"></div>
+  <p class="sub" id="endsub" style="opacity:0;transition:opacity 1.5s">Terima kasih udah jadi kakak terbaik.<br>Dari adikmu, with love 💗</p>
+  <button class="btn" id="b6" style="opacity:0;transition:opacity 1.5s">Ulangi dari awal</button>
+</section>
+
+<script>
+/* ===== UBAH DI SINI ===== */
+const CFG={
+  name:"Najwa Rasya Putri",
+  target:"2026-12-14T00:00:00",
+  letter:"HAPPY BIRTHDAY SENGKUU 💗\n\nselamat berkurang umur ya, cintaku. pertama-tama gua mau ngucapin terima kasih udah hadir dan jadi anak pertamanya ayah bunda, pasti berat kan der tapi lu kuat banget si jujur, terima kasih juga udh tuntun jalan gua buat tau dunia dan seisinya ini tanpa harus gua cari lagi jalannya. terima kasih yang banyak sampe seniun niun deh pokonyaaaaaa.\n\nsekali lagi deh gua berdoa di usia lu yg baru ini semua hal yg baik selalu datang ke hidup lu. dah ah segitu aja kan lu tau gua gabisa berkata-kata bisanya aksi nyata yaitssssss",
+  wish:"Semoga panjang umur, sehat selalu, dan semua impian lu satu per satu jadi nyata. Selamat ulang tahun yang ke-22, Kak Najwa 💗",
+  captions:["Kita","Hari itu","Favoritku","Selalu","Bareng","Senyum","Kenangan","Kamu"],
+  photoCount:8,   // jumlah foto: foto1.jpg, foto2.jpg, dst (satu folder dgn index.html)
+  video:"video.mp4",   // nama file video
+  ending:"With All My Love"
+};
+/* ======================== */
+const $=id=>document.getElementById(id);
+const sc=[...document.querySelectorAll('.sc')];
+let cur=0,tmr=[];
+const wait=ms=>new Promise(r=>tmr.push(setTimeout(r,ms)));
+async function type(el,txt,sp=32){el.textContent='';for(const ch of txt){el.textContent+=ch;await wait(sp)}}
+function go(n){cur=n;sc.forEach((s,i)=>s.classList.toggle('on',i===n));$('mute').style.display=n>0?'block':'none';if(n===2)runLetter();if(n===3)buildPol();if(n===4)loadVid();if(n===5)$('wish').textContent=CFG.wish;if(n===6)runEnd()}
+
+/* countdown */
+function tick(){let d=Math.max(0,new Date(CFG.target)-new Date()),f=(n)=>String(n).padStart(2,'0');
+ const set=(id,v,l)=>$(id).firstChild.textContent=f(v);
+ set('cd',Math.floor(d/864e5));set('ch',Math.floor(d/36e5)%24);set('cm',Math.floor(d/6e4)%60);set('cs',Math.floor(d/1e3)%60)}
+tick();setInterval(tick,1000);
+
+$('b0').onclick=()=>{go(1);music()};
+$('gift').onclick=function(){this.classList.add('open');setTimeout(()=>{go(2);this.classList.remove('open')},800)};
+async function runLetter(){$('b2').style.display='none';await type($('letter'),CFG.letter,28);$('b2').style.display='inline-block'}
+$('b2').onclick=()=>go(3);
+$('b3').onclick=()=>go(4);
+$('b4').onclick=()=>{const v=document.querySelector('#vid video');v&&v.pause();go(5)};
+$('b5').onclick=()=>go(6);
+$('b6').onclick=()=>{tmr.forEach(clearTimeout);tmr=[];$('endsub').style.opacity=0;$('b6').style.opacity=0;go(0)};
+async function runEnd(){$('endsub').style.opacity=0;$('b6').style.opacity=0;await type($('end'),CFG.ending,90);await wait(400);$('endsub').style.opacity=1;await wait(1200);$('b6').style.opacity=1}
+
+/* polaroids */
+let photos=Array.from({length:CFG.photoCount},(_,i)=>'foto'+(i+1)+'.jpg');
+const EX=['jpeg','png','webp','JPG','JPEG','PNG'];
+function fb(im){const d=document.createElement('div');d.textContent='💗';im.replaceWith(d)}
+function nx(im){if(im.src.startsWith('blob:')){fb(im);return}const k=+(im.dataset.k||0),m=im.getAttribute('src').match(/^(.*)\.\w+$/);if(k<EX.length&&m){im.dataset.k=k+1;im.src=m[1]+'.'+EX[k]}else fb(im)}
+function buildPol(){const el=$('pol');el.innerHTML='';const n=Math.max(photos.length,6);
+ for(let i=0;i<n;i++){const p=document.createElement('div');p.className='p';p.style.setProperty('--r',((i*37%9)-4)+'deg');
+  const src=photos[i];p.innerHTML=(src?`<img src="${src}" alt="" onerror="nx(this)">`:'<div>💗</div>')+`<span>${CFG.captions[i%CFG.captions.length]}</span>`;el.appendChild(p)}}
+$('fi').onchange=e=>{photos=[...e.target.files].map(f=>URL.createObjectURL(f));buildPol()};
+$('fv').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.createElement('video');v.src=URL.createObjectURL(f);v.controls=true;v.playsInline=true;$('vid').innerHTML='';$('vid').appendChild(v);v.play().catch(()=>{})};
+
+function loadVid(){if(!CFG.video||$('vid').querySelector('video'))return;const v=document.createElement('video');v.src=CFG.video;v.controls=true;v.playsInline=true;v.preload='metadata';v.onerror=()=>{$('vid').textContent='🎬 Video belum ditemukan'};$('vid').innerHTML='';$('vid').appendChild(v)}
+
+/* music (lembut, dibuat dengan WebAudio, tanpa file) */
+let ac,on=false,mt;
+function music(){if(on)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2];let i=0;on=true;
+ mt=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=n[i++%n.length];g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.06,ac.currentTime+.1);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.4);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.5)},700)}catch(e){}}
+$('mute').onclick=()=>{if(on){clearInterval(mt);on=false}else music()};
+
+/* bintang + kelopak */
+const cv=$('cv'),cx=cv.getContext('2d');let W,H,ps=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<90;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,v:Math.random()*.25+.05,p:i%9===0,a:Math.random()*6});
+(function loop(){cx.clearRect(0,0,W,H);ps.forEach(s=>{s.y+=s.v;s.a+=.02;if(s.y>H+10){s.y=-10;s.x=Math.random()*W}
+ if(s.p){cx.fillStyle='rgba(243,182,204,.55)';cx.beginPath();cx.ellipse(s.x+Math.sin(s.a)*12,s.y,4,2.4,s.a,0,7);cx.fill()}
+ else{cx.fillStyle=`rgba(255,235,245,${.35+Math.sin(s.a)*.3})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}});requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
